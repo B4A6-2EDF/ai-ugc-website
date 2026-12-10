@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #050505;
+  --accent-violet: #7c3aed;
+  --accent-blue: #3b82f6;
+}
+
+@layer base {
+  html {
+    background-color: #050505;
+    color: rgba(255, 255, 255, 0.9);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display",
+      "SF Pro Text", system-ui, sans-serif;
+    scroll-behavior: smooth;
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: #050505;
+    color: rgba(255, 255, 255, 0.9);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: rgba(124, 58, 237, 0.35);
+    color: #ffffff;
+  }
+}
+
+/* Seamless radial mask so canvas frame edges melt invisibly into #050505 */
+.canvas-seamless-mask {
+  -webkit-mask-image: radial-gradient(
+    ellipse 86% 82% at 50% 50%,
+    rgba(0, 0, 0, 1) 58%,
+    rgba(0, 0, 0, 0.72) 78%,
+    rgba(0, 0, 0, 0) 98%
+  );
+  mask-image: radial-gradient(
+    ellipse 86% 82% at 50% 50%,
+    rgba(0, 0, 0, 1) 58%,
+    rgba(0, 0, 0, 0.72) 78%,
+    rgba(0, 0, 0, 0) 98%
+  );
+}
+
+/* Subtle accent gradient utility strictly for CTA & small highlights */
+.bg-studio-gradient {
+  background: linear-gradient(135deg, #7c3aed 0%, #3b82f6 100%);
+}
+
+.text-studio-gradient {
+  background: linear-gradient(135deg, #7c3aed 0%, #3b82f6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Minimal dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
