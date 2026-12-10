@@ -31,3 +31,6 @@ next-env.d.ts
 
 # Raw source archive (frames already extracted to /public/sequence)
 video split.zip
+
+# Netlify local state
+.netlify/
